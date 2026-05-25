@@ -5,7 +5,7 @@ import type { Personagem, ApiInfo, RespostaAPI, FiltroStatus } from './types/ric
 import './App.css';
 
 function App() {
-  // ─── MISSÃO 4: Declare os estados com useState e TypeScript ─
+
   const [personagens, setPersonagens] = useState<Personagem[]>([]);
   const [info, setInfo] = useState<ApiInfo | null>(null);
   const [loading, setLoading] = useState(false);
@@ -15,12 +15,10 @@ function App() {
   const [filtroStatus, setFiltroStatus] = useState<FiltroStatus>('all');
   const [personagemSelecionado, setPersonagemSelecionado] = useState<Personagem | null>(null);
 
-  // ─── MISSÃO 5: useEffect ────────────────────────────────────
   useEffect(() => {
     buscarPersonagens();
   }, [pagina, filtroStatus]);
 
-  // ─── MISSÃO 6: Função de busca assíncrona ───────────────────
   async function buscarPersonagens(): Promise<void> {
     setLoading(true);
     setErro(null);
@@ -50,12 +48,11 @@ function App() {
     }
   }
 
-  // ─── MISSÃO 7: Filtro local por nome ────────────────────────
+
   const personagensFiltrados: Personagem[] = personagens.filter((personagem) =>
     personagem.name.toLowerCase().includes(busca.toLowerCase()),
   );
 
-  // ─── MISSÃO 8: JSX do componente ──────────────────────────
   return (
     <div className="app">
       <header className="header">
